@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-serif: "Amiri", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-navy-950: #060d1f;
+  --color-navy-900: #0b152b;
+  --color-navy-850: #0f1d38;
+  --color-navy-800: #132445;
+  --color-gold-300: #f0d784;
+  --color-gold-400: #e5c55a;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b28e22;
+}
+
+@layer base {
+  html {
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    background-color: #060d1f;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Optical comfort & tabular numerals */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom sleek scrollbars matching navy/gold palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060d1f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1c3156;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.55);
+  }
+
+  /* Range input styling for Simulator & Calculators */
+  input[type="range"].egypt-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #17284a;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"].egypt-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #d4af37;
+    border: 2px solid #060d1f;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  input[type="range"].egypt-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+  input[type="range"].egypt-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #d4af37;
+    border: 2px solid #060d1f;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+  }
+}
+
+/* Subtle glass panel motif */
+.glass-panel {
+  background: rgba(11, 21, 43, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.glass-panel-gold {
+  background: rgba(11, 21, 43, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+/* Leaflet map theming for Dark Navy & Gold */
+.leaflet-container {
+  background: #071126 !important;
+  font-family: "Cairo", system-ui, sans-serif !important;
+}
+.leaflet-control-zoom a {
+  background: #0b152b !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #132445 !important;
+  color: #d4af37 !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0b152b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  border-radius: 10px !important;
+}
+.leaflet-control-attribution {
+  background: rgba(6, 13, 31, 0.78) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #d4af37 !important;
+}
+
+/* Print / Export PDF Styling for crisp Arabic RTL institutional reports */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .print-text-dark {
+    color: #0f172a !important;
+  }
+  .print-text-muted {
+    color: #475569 !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

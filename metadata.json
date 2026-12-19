@@ -1,0 +1,8 @@
+{
+  "name": "Remix EGYPT 2035 AI — مصر تصنع المستقبل",
+  "description": "منصة ذكاء اصطناعي ومحاكاة تفاعلية لتحديات التنمية في مصر تبدأ بمحافظة الإسماعيلية كنموذج تجريبي متكامل حتى عام 2035.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
